@@ -1,0 +1,2369 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.gra.fo/schema/untitled-ekg#"
+     xml:base="http://www.gra.fo/schema/untitled-ekg"
+     xmlns:gf="http://www.gra.fo/schema/untitled-ekg#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.gra.fo/schema/untitled-ekg"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#max_score -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#max_score"/>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#worksIn -->
+
+
+    <owl:AnnotationProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#worksIn">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+    </owl:AnnotationProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#assignedTo -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#assignedTo">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#enrolled_in -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#enrolled_in">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>ENROLLED_IN</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#evaluates -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#evaluates">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#hasCert -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#hasCert">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#hasSkill -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#hasSkill">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#has_multiple -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#has_multiple">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>HAS_MULTIPLE</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#inGroup -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#inGroup">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#preparesFor -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#preparesFor">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:comment>Indicates a course prepares learners for a certification.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>PREPARES_FOR</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#prerequisiteOf -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#prerequisiteOf">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#requires -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#requires">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#takes -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#takes">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:comment>Indicates an employee took a particular assessment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>TAKES</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#teaches -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#teaches">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#verifies -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#verifies">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#works_in -->
+
+
+    <owl:ObjectProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#works_in">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <rdfs:comment>Links an employee to the single BU they belong to.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>WORKS_IN</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#assessment_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#assessment_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#assessment_name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#assessment_name">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#assessment_provider -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#assessment_provider">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#attribute1 -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#attribute1">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#bu_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#bu_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#business_head -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#business_head">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#cert_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#cert_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#cert_name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#cert_name">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#cert_url -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#cert_url">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#cost -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#cost">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#course_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#course_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#course_url -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#course_url">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#description -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#description">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#duration_in_hrs -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#duration_in_hrs">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#email_alias -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#email_alias">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Email_alias</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#email_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#email_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#emp_name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#emp_name">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#employee_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#employee_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#issuer -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#issuer">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#level -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#level">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Level</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#max -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#max">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Maximum score of Assessment</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>max_score</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#modality -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#modality">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#name">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#passing_score -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#passing_score">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#provider -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#provider">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#role -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#role">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#role_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#role_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Role_id</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#seniority -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#seniority">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#sg_name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#sg_name">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#skill_id -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#skill_id">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#skill_name -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#skill_name">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#skills_proficiency -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#skills_proficiency">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#tags -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#tags">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#title -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#title">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#validity_months -->
+
+
+    <owl:DatatypeProperty rdf:about="http://www.gra.fo/schema/untitled-ekg#validity_months">
+        <rdfs:domain rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Assessment -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#Assessment">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.gra.fo/schema/untitled-ekg#max"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.gra.fo/schema/untitled-ekg#passing_score"/>
+                <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:maxQualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A test/quiz used to evaluate knowledge of a specific skill.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Assessment</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#BusinessUnits -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#BusinessUnits">
+        <rdfs:comment>An organizational division (e.g., Data Science, HR) used to contextualize skills and learning paths.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Business Units</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Certifcation -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#Certifcation">
+        <rdfs:comment>A formal credential that verifies proficiency in a skill.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Certifcation</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Coursestraining -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#Coursestraining">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.gra.fo/schema/untitled-ekg#title"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>(“Courses/Training”) — A learning offering that teaches a skill, with provider, URL, duration, cost.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Courses/Training</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Employee -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#Employee">
+        <rdfs:comment>A person employed by the organization with role, seniority, and contact details.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Employee</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#JobRole -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#JobRole">
+        <rdfs:comment>A standardized role that requires a set of skills at given levels.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Job Role</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#SkillGroups -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#SkillGroups">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.gra.fo/schema/untitled-ekg#description"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A logical bucket of related skills (e.g., ML &amp; AI, Software Engineering).</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Skill Groups</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Skills -->
+
+
+    <owl:Class rdf:about="http://www.gra.fo/schema/untitled-ekg#Skills">
+        <rdfs:comment>An individual capability or technology an employee can have or learn.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Skills</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AS1PythonTest -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AS1PythonTest">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <assessment_id>AS1</assessment_id>
+        <assessment_name>Python Skills Test</assessment_name>
+        <assessment_provider>Company L&amp;D</assessment_provider>
+        <evaluates rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <max_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</max_score>
+        <passing_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</passing_score>
+        <rdfs:comment>Company L&amp;D Python skills test assessing core Python knowledge.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Python Skills Test</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AS_Docker -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AS_Docker">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <assessment_id>AS_Docker</assessment_id>
+        <assessment_name>Docker Assessment</assessment_name>
+        <assessment_provider>Docker</assessment_provider>
+        <evaluates rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <max_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</max_score>
+        <passing_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</passing_score>
+        <rdfs:comment>Assessment measuring proficiency in Docker Assessment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Docker Assessment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AS_Excel -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AS_Excel">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <assessment_id>AS_Excel</assessment_id>
+        <assessment_name>Excel Modeling Assessment</assessment_name>
+        <assessment_provider>Udemy</assessment_provider>
+        <evaluates rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <max_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</max_score>
+        <passing_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</passing_score>
+        <rdfs:comment>Assessment measuring proficiency in Excel Modeling Assessment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Excel Modeling Assessment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AS_K8s -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AS_K8s">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <assessment_id>AS_K8s</assessment_id>
+        <assessment_name>Kubernetes Assessment</assessment_name>
+        <assessment_provider>CNCF</assessment_provider>
+        <evaluates rdf:resource="http://www.gra.fo/schema/untitled-ekg#S8Kubernetes"/>
+        <max_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</max_score>
+        <passing_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</passing_score>
+        <rdfs:comment>Assessment measuring proficiency in Kubernetes Assessment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Kubernetes Assessment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AS_PowerBI -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AS_PowerBI">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <assessment_id>AS_PowerBI</assessment_id>
+        <assessment_name>Power BI Assessment</assessment_name>
+        <assessment_provider>Microsoft</assessment_provider>
+        <evaluates rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <max_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</max_score>
+        <passing_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</passing_score>
+        <rdfs:comment>Assessment measuring proficiency in Power BI Assessment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Power BI Assessment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AS_SQL -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AS_SQL">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <assessment_id>AS_SQL</assessment_id>
+        <assessment_name>SQL Assessment</assessment_name>
+        <assessment_provider>Company L&amp;D</assessment_provider>
+        <evaluates rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <max_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</max_score>
+        <passing_score rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">65</passing_score>
+        <rdfs:comment>Assessment measuring proficiency in SQL Assessment.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SQL Assessment</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AsAuto1 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AsAuto1">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Assessment 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AsAuto2 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AsAuto2">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Assessment 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AsAuto3 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AsAuto3">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Assessment 3</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#AsAuto4 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#AsAuto4">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Assessment"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Assessment 4</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C1IntroTensorFlow -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C1IntroTensorFlow">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C1</course_id>
+        <course_url>https://example.org/course/tf</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Coursera</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <title>Intro to TensorFlow</title>
+        <rdfs:comment>Introductory course (Coursera) that teaches core TensorFlow concepts.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Intro to TensorFlow</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C2HandsOnPandas -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C2HandsOnPandas">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">49.0</cost>
+        <course_id>C2</course_id>
+        <course_url>https://example.org/course/pandas</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Udemy</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <title>Hands-on Pandas</title>
+        <rdfs:comment>Practical course (Udemy) for working with Pandas on real datasets.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Hands-on Pandas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C3MLOpsFoundations -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C3MLOpsFoundations">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C3</course_id>
+        <course_url>https://intranet.company/training/mlops</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</duration_in_hrs>
+        <modality>In-Person</modality>
+        <provider>Company L&amp;D</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S5MLOpsBasics"/>
+        <title>MLOps Foundations</title>
+        <rdfs:comment>Company L&amp;D workshop covering core MLOps pipelines and practices.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>MLOps Foundations</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CERT_DOCKER_ASSOC -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CERT_DOCKER_ASSOC">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <cert_id>CERT_DOCKER_ASSOC</cert_id>
+        <cert_name>Docker Certified Associate</cert_name>
+        <cert_url>https://example.org/cert/cert_docker_assoc</cert_url>
+        <issuer>Docker</issuer>
+        <validity_months rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</validity_months>
+        <verifies rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <rdfs:comment>Certification: Docker Certified Associate validating S7Docker.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Docker Certified Associate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CERT_EXCEL_FIN -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CERT_EXCEL_FIN">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <cert_id>CERT_EXCEL_FIN</cert_id>
+        <cert_name>Excel Financial Modeling</cert_name>
+        <cert_url>https://example.org/cert/cert_excel_fin</cert_url>
+        <issuer>Udemy</issuer>
+        <validity_months rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</validity_months>
+        <verifies rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <rdfs:comment>Certification: Excel Financial Modeling validating S10ExcelModeling.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Excel Financial Modeling</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CERT_K8S_FOUND -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CERT_K8S_FOUND">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <cert_id>CERT_K8S_FOUND</cert_id>
+        <cert_name>Kubernetes Fundamentals</cert_name>
+        <cert_url>https://example.org/cert/cert_k8s_found</cert_url>
+        <issuer>CNCF</issuer>
+        <validity_months rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</validity_months>
+        <verifies rdf:resource="http://www.gra.fo/schema/untitled-ekg#S8Kubernetes"/>
+        <rdfs:comment>Certification: Kubernetes Fundamentals validating S8Kubernetes.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Kubernetes Fundamentals</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CERT_PL300 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CERT_PL300">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <cert_id>CERT_PL300</cert_id>
+        <cert_name>Microsoft Power BI Data Analyst (PL-300)</cert_name>
+        <cert_url>https://example.org/cert/cert_pl300</cert_url>
+        <issuer>Microsoft</issuer>
+        <validity_months rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</validity_months>
+        <verifies rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <rdfs:comment>Certification: Microsoft Power BI Data Analyst (PL-300) validating S9PowerBI.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Microsoft Power BI Data Analyst (PL-300)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CERT_SQL_ASSOC -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CERT_SQL_ASSOC">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <cert_id>CERT_SQL_ASSOC</cert_id>
+        <cert_name>SQL Associate</cert_name>
+        <cert_url>https://example.org/cert/cert_sql_assoc</cert_url>
+        <issuer>Company</issuer>
+        <validity_months rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</validity_months>
+        <verifies rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <rdfs:comment>Certification: SQL Associate validating S6SQL.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SQL Associate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C_Docker_Fundamentals -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C_Docker_Fundamentals">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C_Docker_Fundamentals</course_id>
+        <course_url>https://example.org/course/docker</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Docker</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <title>Docker Fundamentals</title>
+        <rdfs:comment>Course teaching Docker Fundamentals for Docker learners.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Docker Fundamentals</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C_Excel_Modeling_Starter -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C_Excel_Modeling_Starter">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C_Excel_Modeling_Starter</course_id>
+        <course_url>https://example.org/course/excel-modeling</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Udemy</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <title>Excel Financial Modeling</title>
+        <rdfs:comment>Course teaching Excel Financial Modeling for Udemy learners.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Excel Financial Modeling</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C_K8s_Intro -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C_K8s_Intro">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C_K8s_Intro</course_id>
+        <course_url>https://example.org/course/k8s-intro</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Cloud Native</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S8Kubernetes"/>
+        <title>Kubernetes Intro</title>
+        <rdfs:comment>Course teaching Kubernetes Intro for Cloud Native learners.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Kubernetes Intro</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C_PowerBI_Starter -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C_PowerBI_Starter">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C_PowerBI_Starter</course_id>
+        <course_url>https://example.org/course/powerbi-starter</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Microsoft</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <title>Power BI Starter</title>
+        <rdfs:comment>Course teaching Power BI Starter for Microsoft learners.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Power BI Starter</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#C_SQL_Basics -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#C_SQL_Basics">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <cost rdf:datatype="http://www.w3.org/2001/XMLSchema#float">0.0</cost>
+        <course_id>C_SQL_Basics</course_id>
+        <course_url>https://intranet.example/sql-basics</course_url>
+        <duration_in_hrs rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</duration_in_hrs>
+        <modality>Online</modality>
+        <provider>Company L&amp;D</provider>
+        <teaches rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <title>SQL Basics</title>
+        <rdfs:comment>Course teaching SQL Basics for Company L&amp;D learners.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SQL Basics</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CeAuto1 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CeAuto1">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Cert 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CeAuto2 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CeAuto2">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Cert 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CeAuto3 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CeAuto3">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Cert 3</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CeAuto4 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CeAuto4">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Cert 4</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CertTensorFlow -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CertTensorFlow">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Certifcation"/>
+        <cert_id>TF-CERT-01</cert_id>
+        <cert_name>TensorFlow Developer Certificate</cert_name>
+        <cert_url>https://example.org/cert/tf</cert_url>
+        <issuer>TensorFlow</issuer>
+        <validity_months rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</validity_months>
+        <verifies rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <rdfs:comment>“TensorFlow Developer Certificate” validating TF development skills.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>TensorFlow Developer Certificate</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CoAuto1 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CoAuto1">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Course 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CoAuto2 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CoAuto2">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Coursestraining"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Course 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#CustomerSuccess -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#CustomerSuccess">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <bu_id>BU5</bu_id>
+        <business_head>VP CS</business_head>
+        <name>Customer Success</name>
+        <rdfs:comment>Business unit focused on post-sales value realization and retention.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Customer Success</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#DataScience -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#DataScience">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <bu_id>BU1</bu_id>
+        <business_head>Director DS</business_head>
+        <name>Data Science</name>
+        <rdfs:comment>Business unit focused on analytics, modeling, and ML-driven products.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Data Science</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E1AshaRao -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E1AshaRao">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <assignedTo rdf:resource="http://www.gra.fo/schema/untitled-ekg#JR1DSAnalyst"/>
+        <email_id>asha.rao@corp.example</email_id>
+        <emp_name>Asha Rao</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1001</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <role>DS Analyst</role>
+        <seniority>Mid</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#DataScience"/>
+        <rdfs:comment>DS Analyst in Data Science; has Python and Pandas; aligned to DS Analyst role.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Asha Rao</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E2RohanMehta -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E2RohanMehta">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>rohan.mehta@corp.example</email_id>
+        <emp_name>Rohan Mehta</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1002</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <role>DS Engineer</role>
+        <seniority>Senior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#DataScience"/>
+        <rdfs:comment>DS Engineer in Data Science; has Python and Data Visualization.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Rohan Mehta</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E3NehaKapoor -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E3NehaKapoor">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>neha.kapoor@corp.example</email_id>
+        <emp_name>Neha Kapoor</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1003</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <role>IT Engineer</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#It"/>
+        <rdfs:comment>IT Engineer in IT; has Python at a junior level.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Neha Kapoor</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E4VikramShah -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E4VikramShah">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vikram.shah@corp.example</email_id>
+        <emp_name>Vikram Shah</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1004</employee_id>
+        <hasCert rdf:resource="http://www.gra.fo/schema/untitled-ekg#CertTensorFlow"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <role>DS Scientist</role>
+        <seniority>Senior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#DataScience"/>
+        <rdfs:comment>DS Scientist in Data Science; has Python and TensorFlow; holds TF certification.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vikram Shah</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E5IshaSingh -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E5IshaSingh">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>isha.singh@corp.example</email_id>
+        <emp_name>Isha Singh</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">1005</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <role>DS Analyst</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#DataScience"/>
+        <rdfs:comment>DS Analyst in Data Science; has Python; early-career analyst.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Isha Singh</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravDas -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravDas">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.das@corp.example</email_id>
+        <emp_name>Aarav Das</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2009</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Hr"/>
+        <rdfs:comment>Employee in Hr with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Das</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravGhosh -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravGhosh">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.ghosh@corp.example</email_id>
+        <emp_name>Aarav Ghosh</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2011</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Finance"/>
+        <rdfs:comment>Employee in Finance with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Ghosh</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravGupta -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravGupta">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.gupta@corp.example</email_id>
+        <emp_name>Aarav Gupta</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2004</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#CustomerSuccess"/>
+        <rdfs:comment>Employee in CustomerSuccess with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Gupta</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravIyer -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravIyer">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.iyer@corp.example</email_id>
+        <emp_name>Aarav Iyer</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2002</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#CustomerSuccess"/>
+        <rdfs:comment>Employee in CustomerSuccess with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Iyer</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravKhan -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravKhan">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.khan@corp.example</email_id>
+        <emp_name>Aarav Khan</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2007</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Hr"/>
+        <rdfs:comment>Employee in Hr with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Khan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravNair -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravNair">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.nair@corp.example</email_id>
+        <emp_name>Aarav Nair</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2005</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Hr"/>
+        <rdfs:comment>Employee in Hr with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Nair</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravPatel -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravPatel">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.patel@corp.example</email_id>
+        <emp_name>Aarav Patel</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2003</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#CustomerSuccess"/>
+        <rdfs:comment>Employee in CustomerSuccess with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Patel</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravReddy -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravReddy">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.reddy@corp.example</email_id>
+        <emp_name>Aarav Reddy</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2006</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Hr"/>
+        <rdfs:comment>Employee in Hr with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Reddy</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravRoy -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravRoy">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.roy@corp.example</email_id>
+        <emp_name>Aarav Roy</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2010</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#DataScience"/>
+        <rdfs:comment>Employee in DataScience with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Roy</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravSharma -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravSharma">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.sharma@corp.example</email_id>
+        <emp_name>Aarav Sharma</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2000</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#CustomerSuccess"/>
+        <rdfs:comment>Employee in CustomerSuccess with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Sharma</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravSingh -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravSingh">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.singh@corp.example</email_id>
+        <emp_name>Aarav Singh</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2008</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Hr"/>
+        <rdfs:comment>Employee in Hr with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Singh</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_AaravVerma -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_AaravVerma">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>aarav.verma@corp.example</email_id>
+        <emp_name>Aarav Verma</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2001</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#CustomerSuccess"/>
+        <rdfs:comment>Employee in CustomerSuccess with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Aarav Verma</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanGupta -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanGupta">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.gupta@corp.example</email_id>
+        <emp_name>Vihaan Gupta</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2016</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#It"/>
+        <rdfs:comment>Employee in It with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Gupta</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanIyer -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanIyer">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.iyer@corp.example</email_id>
+        <emp_name>Vihaan Iyer</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2014</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Finance"/>
+        <rdfs:comment>Employee in Finance with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Iyer</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanKhan -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanKhan">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.khan@corp.example</email_id>
+        <emp_name>Vihaan Khan</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2019</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#It"/>
+        <rdfs:comment>Employee in It with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Khan</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanNair -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanNair">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.nair@corp.example</email_id>
+        <emp_name>Vihaan Nair</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2017</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#It"/>
+        <rdfs:comment>Employee in It with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Nair</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanPatel -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanPatel">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.patel@corp.example</email_id>
+        <emp_name>Vihaan Patel</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2015</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Finance"/>
+        <rdfs:comment>Employee in Finance with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Patel</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanReddy -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanReddy">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.reddy@corp.example</email_id>
+        <emp_name>Vihaan Reddy</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2018</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S7Docker"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#It"/>
+        <rdfs:comment>Employee in It with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Reddy</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanSharma -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanSharma">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.sharma@corp.example</email_id>
+        <emp_name>Vihaan Sharma</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2012</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Finance"/>
+        <rdfs:comment>Employee in Finance with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Sharma</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#E_VihaanVerma -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#E_VihaanVerma">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Employee"/>
+        <email_id>vihaan.verma@corp.example</email_id>
+        <emp_name>Vihaan Verma</emp_name>
+        <employee_id rdf:datatype="http://www.w3.org/2001/XMLSchema#int">2013</employee_id>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S6SQL"/>
+        <hasSkill rdf:resource="http://www.gra.fo/schema/untitled-ekg#S9PowerBI"/>
+        <role>Associate</role>
+        <seniority>Junior</seniority>
+        <worksIn rdf:resource="http://www.gra.fo/schema/untitled-ekg#Finance"/>
+        <rdfs:comment>Employee in Finance with core skills assigned for that BU.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Vihaan Verma</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Finance -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Finance">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <bu_id>BU4</bu_id>
+        <business_head>CFO</business_head>
+        <name>Finance</name>
+        <rdfs:comment>Business unit overseeing budgeting, accounting, and financial planning.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Finance</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Hr -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Hr">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <bu_id>BU3</bu_id>
+        <business_head>Head of HR</business_head>
+        <name>HR</name>
+        <rdfs:comment>Business unit managing people operations, talent, and development.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>HR</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#It -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#It">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#BusinessUnits"/>
+        <bu_id>BU2</bu_id>
+        <business_head>Head of IT</business_head>
+        <name>IT</name>
+        <rdfs:comment>Business unit responsible for internal systems, infrastructure, and support.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>IT</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#JR1DSAnalyst -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#JR1DSAnalyst">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <requires rdf:resource="http://www.gra.fo/schema/untitled-ekg#S1Python"/>
+        <requires rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <rdfs:comment>Standard role requiring Python and Pandas for analysis and reporting.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Data Science Analyst</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#JoAuto1 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#JoAuto1">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Role 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#JoAuto2 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#JoAuto2">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Role 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#JoAuto3 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#JoAuto3">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Role 3</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#JoAuto4 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#JoAuto4">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#JobRole"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Role 4</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S10ExcelModeling">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg7financeAnalytics"/>
+        <skill_id>S10ExcelModeling</skill_id>
+        <skill_name>Excel Modeling</skill_name>
+        <rdfs:comment>Skill: Excel Modeling (auto-created for enrichment)</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Excel Modeling</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S1Python -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S1Python">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg2softwareEngineering"/>
+        <prerequisiteOf rdf:resource="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow"/>
+        <prerequisiteOf rdf:resource="http://www.gra.fo/schema/untitled-ekg#S3Pandas"/>
+        <skill_id>S1</skill_id>
+        <skill_name>Python</skill_name>
+        <skills_proficiency>Foundation</skills_proficiency>
+        <tags>language</tags>
+        <rdfs:comment>General-purpose programming language widely used in data and backend work.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Python</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S2TensorFlow -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S2TensorFlow">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg1machineLearningAi"/>
+        <prerequisiteOf rdf:resource="http://www.gra.fo/schema/untitled-ekg#S5MLOpsBasics"/>
+        <skill_id>S2</skill_id>
+        <skill_name>TensorFlow</skill_name>
+        <skills_proficiency>Foundation</skills_proficiency>
+        <tags>deep-learning</tags>
+        <rdfs:comment>Deep learning framework used to build, train, and deploy neural networks.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>TensorFlow</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S3Pandas -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S3Pandas">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg2softwareEngineering"/>
+        <skill_id>S3</skill_id>
+        <skill_name>Pandas</skill_name>
+        <skills_proficiency>Foundation</skills_proficiency>
+        <tags>dataframe</tags>
+        <rdfs:comment>Python data analysis toolkit for tabular data manipulation.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Pandas</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S4DataVisualization -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S4DataVisualization">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg6visualizationBi"/>
+        <skill_id>S4</skill_id>
+        <skill_name>Data Visualization</skill_name>
+        <skills_proficiency>Foundation</skills_proficiency>
+        <tags>viz</tags>
+        <rdfs:comment>Techniques and tools for communicating insights visually.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Data Visualization</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S5MLOpsBasics -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S5MLOpsBasics">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg1machineLearningAi"/>
+        <skill_id>S5</skill_id>
+        <skill_name>MLOps (Basics)</skill_name>
+        <skills_proficiency>Foundation</skills_proficiency>
+        <tags>mlops</tags>
+        <rdfs:comment>Foundational practices for model packaging, CI/CD, and deployment/monitoring.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>MLOps (Basics)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S6SQL -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S6SQL">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg5dataPlatforms"/>
+        <skill_id>S6SQL</skill_id>
+        <skill_name>SQL</skill_name>
+        <rdfs:comment>Skill: SQL (auto-created for enrichment)</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SQL</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S7Docker -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S7Docker">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg4cloudDevops"/>
+        <skill_id>S7Docker</skill_id>
+        <skill_name>Docker</skill_name>
+        <rdfs:comment>Skill: Docker (auto-created for enrichment)</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Docker</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S8Kubernetes -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S8Kubernetes">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg4cloudDevops"/>
+        <skill_id>S8Kubernetes</skill_id>
+        <skill_name>Kubernetes</skill_name>
+        <rdfs:comment>Skill: Kubernetes (auto-created for enrichment)</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Kubernetes</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#S9PowerBI -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#S9PowerBI">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#Skills"/>
+        <inGroup rdf:resource="http://www.gra.fo/schema/untitled-ekg#Sg6visualizationBi"/>
+        <skill_id>S9PowerBI</skill_id>
+        <skill_name>Power BI</skill_name>
+        <rdfs:comment>Skill: Power BI (auto-created for enrichment)</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Power BI</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg1machineLearningAi -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg1machineLearningAi">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <attribute1>SG1</attribute1>
+        <description>AI/ML algorithms, frameworks</description>
+        <sg_name>Machine Learning &amp; AI</sg_name>
+        <rdfs:comment>Group for AI/ML methods, frameworks, and operations.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SG1: Machine Learning &amp; AI</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg2softwareEngineering -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg2softwareEngineering">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <attribute1>SG2</attribute1>
+        <description>Programming languages, tooling</description>
+        <sg_name>Software Engineering</sg_name>
+        <rdfs:comment>Group for programming languages, tooling, and engineering practices.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SG2: Software Engineering</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg3visualizationBi -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg3visualizationBi">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <rdfs:comment>Group for dashboards, BI tools, and data storytelling.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SG3: Visualization &amp; BI</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg4cloudDevops -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg4cloudDevops">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <attribute1>Sg4cloudDevops</attribute1>
+        <sg_name>Cloud &amp; DevOps</sg_name>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Cloud &amp; DevOps</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg5dataPlatforms -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg5dataPlatforms">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <attribute1>Sg5dataPlatforms</attribute1>
+        <sg_name>Data Platforms</sg_name>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Data Platforms</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg6visualizationBi -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg6visualizationBi">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <attribute1>SG6</attribute1>
+        <attribute1>Sg6visualizationBi</attribute1>
+        <description>Dashboards and storytelling</description>
+        <sg_name>Visualization &amp; BI</sg_name>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Visualization &amp; BI</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#Sg7financeAnalytics -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#Sg7financeAnalytics">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <attribute1>Sg7financeAnalytics</attribute1>
+        <sg_name>Finance Analytics</sg_name>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Finance Analytics</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#SkAuto1 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#SkAuto1">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Skill Group 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.gra.fo/schema/untitled-ekg#SkAuto2 -->
+
+
+    <owl:NamedIndividual rdf:about="http://www.gra.fo/schema/untitled-ekg#SkAuto2">
+        <rdf:type rdf:resource="http://www.gra.fo/schema/untitled-ekg#SkillGroups"/>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Auto Skill Group 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotations
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg">
+        <rdfs:comment></rdfs:comment>
+        <rdfs:label>CT_Group_Assignment_Group-01_Part1(b)</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#assessment_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Assessment_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#assessment_name">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Assessment_Name</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#assessment_provider">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Assessment_Provider</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#assignedTo">
+        <rdfs:comment>Shows the job role currently assigned to an employee.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>ASSIGNED_TO</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#attribute1">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Group_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#bu_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>BU_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#business_head">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Business_Head</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#cert_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Cert_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#cert_name">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Cert_name</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#cert_url">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Cert_URL</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#cost">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Cost</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#course_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Course_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#course_url">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Course_URL</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#description">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Description</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#duration_in_hrs">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Duration_in_hrs</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#email_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Email_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#emp_name">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Emp_Name</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#employee_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Employee_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#evaluates">
+        <rdfs:comment>Identifies which skill the assessment measures.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>EVALUATES</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#hasCert">
+        <rdfs:comment>Shows a certification held by an employee.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>HAS_CERT</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#hasMultiple">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#hasSkill">
+        <rdfs:comment>Indicates the employee currently possesses a given skill.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>HAS_SKILL</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#inGroup">
+        <rdfs:comment>Places a skill in its parent logical skill group.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>IN_GROUP</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#issuer">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Issuer</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#modality">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Modality</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#name">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Name</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#passing_score">
+        <rdfs:comment>Passing score of the Assessment</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>passing_score</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#prerequisiteOf">
+        <rdfs:comment>States that one skill is a prerequisite for learning another.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>PREREQUISITE_OF</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#provider">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Provider</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#requires">
+        <rdfs:comment>Lists skills required to perform a given job role.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>REQUIRES</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#role">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Role</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#seniority">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Seniority</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#sg_name">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>SG_Name</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#skill_id">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Skill_ID</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#skill_name">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Skill_name</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#skills_proficiency">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Skills_Proficiency</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#tags">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Tags</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#teaches">
+        <rdfs:comment>Indicates a course directly teaches a particular skill.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>TEACHES</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#title">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Title</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#took">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#validity_months">
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>Validity_months</rdfs:label>
+    </rdf:Description>
+    <rdf:Description rdf:about="http://www.gra.fo/schema/untitled-ekg#verifies">
+        <rdfs:comment>States which skill a certification validates.</rdfs:comment>
+        <rdfs:isDefinedBy rdf:resource="http://www.gra.fo/schema/untitled-ekg"/>
+        <rdfs:label>VERIFIES</rdfs:label>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 5.1.17) https://github.com/owlcs/owlapi/ -->
+
+

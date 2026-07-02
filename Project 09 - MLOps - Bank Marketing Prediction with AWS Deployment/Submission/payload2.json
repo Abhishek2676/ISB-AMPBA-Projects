@@ -1,0 +1,22 @@
+{
+  "age": 35,
+  "job": "technician",
+  "marital": "single",
+  "education": "professional.course",
+  "default": "no",
+  "housing": "yes",
+  "loan": "no",
+  "contact": "cellular",
+  "month": "oct",
+  "day_of_week": "thu",
+  "campaign": 1,
+  "pdays": 5,
+  "previous": 2,
+  "poutcome": "success",
+  "cons.price.idx": 92.843,
+  "cons.conf.idx": -45.4,
+  "euribor3m": 1.344,
+  "has_contacted_before": 1,
+  "call_history_ratio": 2.0,
+  "cluster": "A"
+}

@@ -1,0 +1,15 @@
+# --- Core libraries ---
+flask==3.0.*
+gunicorn==22.0.*
+pandas==2.2.*
+numpy==1.26.*
+scikit-learn==1.6.*
+joblib==1.4.*
+
+# --- Extras needed by Bank_marketing_EDA_model.ipynb ---
+matplotlib==3.8.*
+seaborn==0.13.*
+scipy==1.12.*                 # required by sklearn & SHAP
+shap==0.45.*
+imbalanced-learn==0.12.*
+feature-engine==1.7.*

@@ -1,0 +1,22 @@
+{
+  "age": 42,
+  "job": "admin.",
+  "marital": "married",
+  "education": "university.degree",
+  "default": "no",
+  "housing": "yes",
+  "loan": "no",
+  "contact": "cellular",
+  "month": "may",
+  "day_of_week": "mon",
+  "campaign": 1,
+  "pdays": 999,
+  "previous": 0,
+  "poutcome": "nonexistent",
+  "cons.price.idx": 93.994,
+  "cons.conf.idx": -36.4,
+  "euribor3m": 4.857,
+  "has_contacted_before": 0,
+  "call_history_ratio": 0.0,
+  "cluster": "unknown"
+}

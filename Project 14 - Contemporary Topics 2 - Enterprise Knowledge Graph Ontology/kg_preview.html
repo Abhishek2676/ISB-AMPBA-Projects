@@ -1,0 +1,321 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script>function neighbourhoodHighlight(params) {
+  // console.log("in nieghbourhoodhighlight");
+  allNodes = nodes.get({ returnType: "Object" });
+  // originalNodes = JSON.parse(JSON.stringify(allNodes));
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    highlightActive = true;
+    var i, j;
+    var selectedNode = params.nodes[0];
+    var degrees = 2;
+
+    // mark all nodes as hard to read.
+    for (let nodeId in allNodes) {
+      // nodeColors[nodeId] = allNodes[nodeId].color;
+      allNodes[nodeId].color = "rgba(200,200,200,0.5)";
+      if (allNodes[nodeId].hiddenLabel === undefined) {
+        allNodes[nodeId].hiddenLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+    var connectedNodes = network.getConnectedNodes(selectedNode);
+    var allConnectedNodes = [];
+
+    // get the second degree nodes
+    for (i = 1; i < degrees; i++) {
+      for (j = 0; j < connectedNodes.length; j++) {
+        allConnectedNodes = allConnectedNodes.concat(
+          network.getConnectedNodes(connectedNodes[j])
+        );
+      }
+    }
+
+    // all second degree nodes get a different color and their label back
+    for (i = 0; i < allConnectedNodes.length; i++) {
+      // allNodes[allConnectedNodes[i]].color = "pink";
+      allNodes[allConnectedNodes[i]].color = "rgba(150,150,150,0.75)";
+      if (allNodes[allConnectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[allConnectedNodes[i]].label =
+          allNodes[allConnectedNodes[i]].hiddenLabel;
+        allNodes[allConnectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // all first degree nodes get their own color and their label back
+    for (i = 0; i < connectedNodes.length; i++) {
+      // allNodes[connectedNodes[i]].color = undefined;
+      allNodes[connectedNodes[i]].color = nodeColors[connectedNodes[i]];
+      if (allNodes[connectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[connectedNodes[i]].label =
+          allNodes[connectedNodes[i]].hiddenLabel;
+        allNodes[connectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // the main node gets its own color and its label back.
+    // allNodes[selectedNode].color = undefined;
+    allNodes[selectedNode].color = nodeColors[selectedNode];
+    if (allNodes[selectedNode].hiddenLabel !== undefined) {
+      allNodes[selectedNode].label = allNodes[selectedNode].hiddenLabel;
+      allNodes[selectedNode].hiddenLabel = undefined;
+    }
+  } else if (highlightActive === true) {
+    // console.log("highlightActive was true");
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      // allNodes[nodeId].color = "purple";
+      allNodes[nodeId].color = nodeColors[nodeId];
+      // delete allNodes[nodeId].color;
+      if (allNodes[nodeId].hiddenLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].hiddenLabel;
+        allNodes[nodeId].hiddenLabel = undefined;
+      }
+    }
+    highlightActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    // console.log("Nothing was selected");
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        // allNodes[nodeId].color = {};
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function filterHighlight(params) {
+  allNodes = nodes.get({ returnType: "Object" });
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    filterActive = true;
+    let selectedNodes = params.nodes;
+
+    // hiding all nodes and saving the label
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = true;
+      if (allNodes[nodeId].savedLabel === undefined) {
+        allNodes[nodeId].savedLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+
+    for (let i=0; i < selectedNodes.length; i++) {
+      allNodes[selectedNodes[i]].hidden = false;
+      if (allNodes[selectedNodes[i]].savedLabel !== undefined) {
+        allNodes[selectedNodes[i]].label = allNodes[selectedNodes[i]].savedLabel;
+        allNodes[selectedNodes[i]].savedLabel = undefined;
+      }
+    }
+
+  } else if (filterActive === true) {
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = false;
+      if (allNodes[nodeId].savedLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].savedLabel;
+        allNodes[nodeId].savedLabel = undefined;
+      }
+    }
+    filterActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function selectNode(nodes) {
+  network.selectNodes(nodes);
+  neighbourhoodHighlight({ nodes: nodes });
+  return nodes;
+}
+
+function selectNodes(nodes) {
+  network.selectNodes(nodes);
+  filterHighlight({nodes: nodes});
+  return nodes;
+}
+
+function highlightFilter(filter) {
+  let selectedNodes = []
+  let selectedProp = filter['property']
+  if (filter['item'] === 'node') {
+    let allNodes = nodes.get({ returnType: "Object" });
+    for (let nodeId in allNodes) {
+      if (allNodes[nodeId][selectedProp] && filter['value'].includes((allNodes[nodeId][selectedProp]).toString())) {
+        selectedNodes.push(nodeId)
+      }
+    }
+  }
+  else if (filter['item'] === 'edge'){
+    let allEdges = edges.get({returnType: 'object'});
+    // check if the selected property exists for selected edge and select the nodes connected to the edge
+    for (let edge in allEdges) {
+      if (allEdges[edge][selectedProp] && filter['value'].includes((allEdges[edge][selectedProp]).toString())) {
+        selectedNodes.push(allEdges[edge]['from'])
+        selectedNodes.push(allEdges[edge]['to'])
+      }
+    }
+  }
+  selectNodes(selectedNodes)
+}</script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+            
+            
+            
+            
+            
+
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 720px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#4287f5", "id": "1975 Cricket World Cup squads", "label": "1975 Cricket World Cup squads", "shape": "dot", "title": "1975 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1979 Cricket World Cup", "label": "1979 Cricket World Cup", "shape": "dot", "title": "1979 Cricket World Cup"}, {"color": "#4287f5", "id": "1979 Cricket World Cup squads", "label": "1979 Cricket World Cup squads", "shape": "dot", "title": "1979 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1980\u201381 Australia Tri-Nation Series", "label": "1980\u201381 Australia Tri-Nation Series", "shape": "dot", "title": "1980\u201381 Australia Tri-Nation Series"}, {"color": "#4287f5", "id": "1983 Cricket World Cup", "label": "1983 Cricket World Cup", "shape": "dot", "title": "1983 Cricket World Cup"}, {"color": "#4287f5", "id": "1983 Cricket World Cup final", "label": "1983 Cricket World Cup final", "shape": "dot", "title": "1983 Cricket World Cup final"}, {"color": "#4287f5", "id": "1983 Cricket World Cup squads", "label": "1983 Cricket World Cup squads", "shape": "dot", "title": "1983 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1984 Asia Cup", "label": "1984 Asia Cup", "shape": "dot", "title": "1984 Asia Cup"}, {"color": "#4287f5", "id": "1985\u201386 Australian Tri-Series", "label": "1985\u201386 Australian Tri-Series", "shape": "dot", "title": "1985\u201386 Australian Tri-Series"}, {"color": "#4287f5", "id": "1986 Asia Cup", "label": "1986 Asia Cup", "shape": "dot", "title": "1986 Asia Cup"}, {"color": "#4287f5", "id": "1986 Austral-Asia Cup", "label": "1986 Austral-Asia Cup", "shape": "dot", "title": "1986 Austral-Asia Cup"}, {"color": "#4287f5", "id": "1987 Cricket World Cup", "label": "1987 Cricket World Cup", "shape": "dot", "title": "1987 Cricket World Cup"}, {"color": "#4287f5", "id": "1987 Cricket World Cup knockout stage", "label": "1987 Cricket World Cup knockout stage", "shape": "dot", "title": "1987 Cricket World Cup knockout stage"}, {"color": "#4287f5", "id": "1987 Cricket World Cup squads", "label": "1987 Cricket World Cup squads", "shape": "dot", "title": "1987 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1988 Asia Cup", "label": "1988 Asia Cup", "shape": "dot", "title": "1988 Asia Cup"}, {"color": "#4287f5", "id": "1990 Austral-Asia Cup", "label": "1990 Austral-Asia Cup", "shape": "dot", "title": "1990 Austral-Asia Cup"}, {"color": "#4287f5", "id": "1990\u201391 Asia Cup", "label": "1990\u201391 Asia Cup", "shape": "dot", "title": "1990\u201391 Asia Cup"}, {"color": "#4287f5", "id": "1991\u201392 Australian Tri-Series", "label": "1991\u201392 Australian Tri-Series", "shape": "dot", "title": "1991\u201392 Australian Tri-Series"}, {"color": "#4287f5", "id": "1992 Cricket World Cup", "label": "1992 Cricket World Cup", "shape": "dot", "title": "1992 Cricket World Cup"}, {"color": "#4287f5", "id": "1992 Cricket World Cup squads", "label": "1992 Cricket World Cup squads", "shape": "dot", "title": "1992 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1993 Hero Cup", "label": "1993 Hero Cup", "shape": "dot", "title": "1993 Hero Cup"}, {"color": "#4287f5", "id": "1994 Austral-Asia Cup", "label": "1994 Austral-Asia Cup", "shape": "dot", "title": "1994 Austral-Asia Cup"}, {"color": "#4287f5", "id": "1995 Asia Cup", "label": "1995 Asia Cup", "shape": "dot", "title": "1995 Asia Cup"}, {"color": "#4287f5", "id": "1996 Cricket World Cup", "label": "1996 Cricket World Cup", "shape": "dot", "title": "1996 Cricket World Cup"}, {"color": "#4287f5", "id": "1996 Cricket World Cup squads", "label": "1996 Cricket World Cup squads", "shape": "dot", "title": "1996 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1997 Asia Cup", "label": "1997 Asia Cup", "shape": "dot", "title": "1997 Asia Cup"}, {"color": "#4287f5", "id": "1998 \u0027Friendship\u0027 Cup", "label": "1998 \u0027Friendship\u0027 Cup", "shape": "dot", "title": "1998 \u0027Friendship\u0027 Cup"}, {"color": "#4287f5", "id": "1998 Commonwealth Games", "label": "1998 Commonwealth Games", "shape": "dot", "title": "1998 Commonwealth Games"}, {"color": "#4287f5", "id": "1998 ICC KnockOut Trophy", "label": "1998 ICC KnockOut Trophy", "shape": "dot", "title": "1998 ICC KnockOut Trophy"}, {"color": "#4287f5", "id": "1998 Nidahas Trophy", "label": "1998 Nidahas Trophy", "shape": "dot", "title": "1998 Nidahas Trophy"}, {"color": "#4287f5", "id": "1998\u201399 Asian Test Championship", "label": "1998\u201399 Asian Test Championship", "shape": "dot", "title": "1998\u201399 Asian Test Championship"}, {"color": "#4287f5", "id": "1999 Cricket World Cup", "label": "1999 Cricket World Cup", "shape": "dot", "title": "1999 Cricket World Cup"}, {"color": "#4287f5", "id": "1999 Cricket World Cup squads", "label": "1999 Cricket World Cup squads", "shape": "dot", "title": "1999 Cricket World Cup squads"}, {"color": "#4287f5", "id": "1999\u20132000 Australia Tri-Nation Series", "label": "1999\u20132000 Australia Tri-Nation Series", "shape": "dot", "title": "1999\u20132000 Australia Tri-Nation Series"}, {"color": "#4287f5", "id": "2000 Asia Cup", "label": "2000 Asia Cup", "shape": "dot", "title": "2000 Asia Cup"}, {"color": "#4287f5", "id": "2000 ICC KnockOut Trophy", "label": "2000 ICC KnockOut Trophy", "shape": "dot", "title": "2000 ICC KnockOut Trophy"}, {"color": "#4287f5", "id": "2002 ICC Champions Trophy", "label": "2002 ICC Champions Trophy", "shape": "dot", "title": "2002 ICC Champions Trophy"}, {"color": "#4287f5", "id": "2002 NatWest Series", "label": "2002 NatWest Series", "shape": "dot", "title": "2002 NatWest Series"}, {"color": "#4287f5", "id": "2003 Cricket World Cup", "label": "2003 Cricket World Cup", "shape": "dot", "title": "2003 Cricket World Cup"}, {"color": "#4287f5", "id": "2003 Cricket World Cup final", "label": "2003 Cricket World Cup final", "shape": "dot", "title": "2003 Cricket World Cup final"}, {"color": "#4287f5", "id": "2003 Cricket World Cup squads", "label": "2003 Cricket World Cup squads", "shape": "dot", "title": "2003 Cricket World Cup squads"}, {"color": "#4287f5", "id": "2003\u201304 Australia Tri-Series", "label": "2003\u201304 Australia Tri-Series", "shape": "dot", "title": "2003\u201304 Australia Tri-Series"}, {"color": "#4287f5", "id": "2004 Asia Cup", "label": "2004 Asia Cup", "shape": "dot", "title": "2004 Asia Cup"}, {"color": "#4287f5", "id": "2004 ICC Champions Trophy", "label": "2004 ICC Champions Trophy", "shape": "dot", "title": "2004 ICC Champions Trophy"}, {"color": "#4287f5", "id": "2006 ICC Champions Trophy", "label": "2006 ICC Champions Trophy", "shape": "dot", "title": "2006 ICC Champions Trophy"}, {"color": "#4287f5", "id": "2006 ICC Champions Trophy squads", "label": "2006 ICC Champions Trophy squads", "shape": "dot", "title": "2006 ICC Champions Trophy squads"}, {"color": "#4287f5", "id": "2007 Cricket World Cup", "label": "2007 Cricket World Cup", "shape": "dot", "title": "2007 Cricket World Cup"}, {"color": "#4287f5", "id": "2007 Cricket World Cup squads", "label": "2007 Cricket World Cup squads", "shape": "dot", "title": "2007 Cricket World Cup squads"}, {"color": "#4287f5", "id": "2007 World Twenty20", "label": "2007 World Twenty20", "shape": "dot", "title": "2007 World Twenty20"}, {"color": "#2b8a3e", "id": "India national cricket team", "label": "India national cricket team", "shape": "dot", "title": "India national cricket team"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2007 World Twenty20"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2007 World Twenty20"}, {"arrows": "to", "color": "#888888", "from": "2007 World Twenty20", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2007 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2007 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "2007 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2007 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2007 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "2007 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2006 ICC Champions Trophy squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2006 ICC Champions Trophy squads"}, {"arrows": "to", "color": "#888888", "from": "2006 ICC Champions Trophy squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2006 ICC Champions Trophy"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2006 ICC Champions Trophy"}, {"arrows": "to", "color": "#888888", "from": "2006 ICC Champions Trophy", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2004 ICC Champions Trophy"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2004 ICC Champions Trophy"}, {"arrows": "to", "color": "#888888", "from": "2004 ICC Champions Trophy", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2004 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2004 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "2004 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003\u201304 Australia Tri-Series"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003\u201304 Australia Tri-Series"}, {"arrows": "to", "color": "#888888", "from": "2003\u201304 Australia Tri-Series", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "2003 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003 Cricket World Cup final"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003 Cricket World Cup final"}, {"arrows": "to", "color": "#888888", "from": "2003 Cricket World Cup final", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2003 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "2003 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2002 NatWest Series"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2002 NatWest Series"}, {"arrows": "to", "color": "#888888", "from": "2002 NatWest Series", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2002 ICC Champions Trophy"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2002 ICC Champions Trophy"}, {"arrows": "to", "color": "#888888", "from": "2002 ICC Champions Trophy", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2000 ICC KnockOut Trophy"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2000 ICC KnockOut Trophy"}, {"arrows": "to", "color": "#888888", "from": "2000 ICC KnockOut Trophy", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2000 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "2000 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "2000 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1999\u20132000 Australia Tri-Nation Series"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1999\u20132000 Australia Tri-Nation Series"}, {"arrows": "to", "color": "#888888", "from": "1999\u20132000 Australia Tri-Nation Series", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1999 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1999 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1999 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1999 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1999 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "1999 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 Nidahas Trophy"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 Nidahas Trophy"}, {"arrows": "to", "color": "#888888", "from": "1998 Nidahas Trophy", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 ICC KnockOut Trophy"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 ICC KnockOut Trophy"}, {"arrows": "to", "color": "#888888", "from": "1998 ICC KnockOut Trophy", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 Commonwealth Games"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 Commonwealth Games"}, {"arrows": "to", "color": "#888888", "from": "1998 Commonwealth Games", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 \u0027Friendship\u0027 Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998 \u0027Friendship\u0027 Cup"}, {"arrows": "to", "color": "#888888", "from": "1998 \u0027Friendship\u0027 Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998\u201399 Asian Test Championship"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1998\u201399 Asian Test Championship"}, {"arrows": "to", "color": "#888888", "from": "1998\u201399 Asian Test Championship", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1997 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1997 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1997 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1996 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1996 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1996 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1996 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1996 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "1996 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1995 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1995 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1995 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1994 Austral-Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1994 Austral-Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1994 Austral-Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1993 Hero Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1993 Hero Cup"}, {"arrows": "to", "color": "#888888", "from": "1993 Hero Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1992 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1992 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1992 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1992 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1992 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "1992 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1991\u201392 Australian Tri-Series"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1991\u201392 Australian Tri-Series"}, {"arrows": "to", "color": "#888888", "from": "1991\u201392 Australian Tri-Series", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1990 Austral-Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1990 Austral-Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1990 Austral-Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1990\u201391 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1990\u201391 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1990\u201391 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1988 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1988 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1988 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1987 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1987 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1987 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1987 Cricket World Cup knockout stage"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1987 Cricket World Cup knockout stage"}, {"arrows": "to", "color": "#888888", "from": "1987 Cricket World Cup knockout stage", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1987 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1987 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "1987 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1986 Austral-Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1986 Austral-Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1986 Austral-Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1986 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1986 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1986 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1985\u201386 Australian Tri-Series"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1985\u201386 Australian Tri-Series"}, {"arrows": "to", "color": "#888888", "from": "1985\u201386 Australian Tri-Series", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1984 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1984 Asia Cup"}, {"arrows": "to", "color": "#888888", "from": "1984 Asia Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1983 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1983 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1983 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1983 Cricket World Cup final"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1983 Cricket World Cup final"}, {"arrows": "to", "color": "#888888", "from": "1983 Cricket World Cup final", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1983 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1983 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "1983 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1980\u201381 Australia Tri-Nation Series"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1980\u201381 Australia Tri-Nation Series"}, {"arrows": "to", "color": "#888888", "from": "1980\u201381 Australia Tri-Nation Series", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1979 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1979 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1979 Cricket World Cup squads", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1979 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1979 Cricket World Cup"}, {"arrows": "to", "color": "#888888", "from": "1979 Cricket World Cup", "to": "India national cricket team"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1975 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "India national cricket team", "to": "1975 Cricket World Cup squads"}, {"arrows": "to", "color": "#888888", "from": "1975 Cricket World Cup squads", "to": "India national cricket team"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"shape": "dot", "size": 10, "font": {"size": 14}}, "edges": {"smooth": {"type": "dynamic"}}, "physics": {"solver": "barnesHut", "barnesHut": {"gravitationalConstant": -30000, "springLength": 150}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

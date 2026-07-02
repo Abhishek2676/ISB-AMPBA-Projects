@@ -1,0 +1,27 @@
+# Data sources — do not commit raw data
+*.csv
+*.tsv
+*.parquet
+*.db
+*.sqlite
+*.xls
+
+# Secrets — never commit
+.env
+*.pem
+*.key
+
+# Large binary model artifacts — consider Git LFS instead
+*.h5
+*.keras
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+~$*
+node_modules/

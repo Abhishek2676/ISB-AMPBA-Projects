@@ -1,0 +1,98 @@
+---
+title: "ITP Individual Assignment Code related answers"
+author: "[Team Member Name Redacted]"
+date: "2025-02-16"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+### Answer to Q7
+### **Set Parameters**
+```{r}
+n <- 1000   # Total number of people in group
+p <- 0.01   # Probability of infection per person by virus
+```
+### **(a) Probability that exactly 10 people are infected**
+```{r}
+# Probability that exactly 10 people are infected, dbinom computes P(X = k)
+# Compute P(X = 10)
+prob_exact_10 <- dbinom(10, size = n, prob = p)
+prob_exact_10
+```
+
+### **(b) Probability that at least 16 people are infected**
+```{r}
+# pbinom computes P(X ≤ k), 1 - pbinom computes P(X > k)
+# Compute P(X ≥ 16) = 1 - P(X ≤ 15)
+prob_at_least_16 <- 1 - pbinom(15, size = n, prob = p)
+prob_at_least_16
+```
+
+### **(c) Probability that between 12 and 14 people are infected**
+```{r}
+# Compute P(12 ≤ X ≤ 14) = P(X = 12) + P(X = 13) + P(X = 14)
+prob_bet_12_and_14 <- sum(dbinom(12:14, size = n, prob = p))
+prob_bet_12_and_14
+```
+
+### **(d) Probability that at least one person is infected**
+```{r}
+# Compute P(X ≥ 1) = 1 - P(X = 0)
+prob_at_least_1 <- 1 - dbinom(0, size = n, prob = p)
+prob_at_least_1
+```
+
+## **Summary of Results for Answer 7**
+```{r}
+results <- data.frame(
+  Event = c("P(X = 10)", "P(X ≥ 16)", "P(12 ≤ X ≤ 14)", "P(X ≥ 1)"),
+  Probability = c(prob_exact_10, prob_at_least_16, prob_bet_12_and_14, prob_at_least_1)
+)
+
+print(results)
+```
+
+
+### Answer to Q9
+### **Set Parameters**
+```{r}
+no_of_rooms <- 100   # Total number of rooms in the hotel
+lamda_val <- 2   # Poisson rate parameter
+```
+
+### **(a)	Probability that a single room has more than six calls**
+```{r}
+# Probability that a single room has more than six calls, ppois computes P(X <= k)
+# P(X > k) = 1 - P(X <= k)
+prob_more_than_6_calls = 1 - ppois(6, lamda_val)
+prob_more_than_6_calls
+```
+
+### **(b)	Probability that in at least three rooms, more than six calls are made**
+```{r}
+# Probability for at least rooms, pbinom computes P(X <= k)
+#P(X >= 3) = 1 − P(X <= 2) and using prob_more_than_6_calls calculated for probability of more than 6 calls
+prob_at_least_3_rooms <- 1 - pbinom(2, size = no_of_rooms, prob = prob_more_than_6_calls)
+prob_at_least_3_rooms
+```
+
+## **Summary of Results for Answer 9**
+```{r}
+results <- data.frame(
+  Event = c("P(X > 6)", "P(Y ≥ 3)"),
+  Probability = c(prob_more_than_6_calls, prob_at_least_3_rooms)
+)
+
+print(results)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

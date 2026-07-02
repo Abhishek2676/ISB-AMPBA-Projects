@@ -1,0 +1,9 @@
+version: "3.9"
+
+services:
+  bank-api:
+    build: .
+    container_name: bank-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
